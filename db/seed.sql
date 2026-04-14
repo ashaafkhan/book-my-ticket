@@ -1,0 +1,14 @@
+-- Optional seed script
+--
+-- Schema overview:
+-- 1) seats
+--    - id: serial primary key
+--    - name: passenger/customer name for booked seat
+--    - isbooked: booking status flag (0 = available, 1 = booked)
+--
+-- 2) users
+--    - id: serial primary key
+--    - username: unique login/display name
+--    - email: unique user email
+--    - password_hash: hashed password string
+--    - created_at: account creation timestamp

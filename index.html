@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stellar Seat Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap");
+      body {
+        font-family: "Outfit", sans-serif;
+        background-color: #0f172a;
+        color: #f8fafc;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900"
+  >
+    <div
+      class="max-w-7xl w-full bg-slate-800/80 backdrop-blur-xl rounded-3xl shadow-2xl p-6 sm:p-10 border border-slate-700/50"
+    >
+      <div id="auth-state" class="max-w-md mx-auto">
+        <div class="text-center mb-8">
+          <h1
+            class="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400 mb-3 tracking-tight"
+          >
+            ChaiCode Cinema
+          </h1>
+          <p class="text-slate-400">Login or register to book your seats</p>
+        </div>
+
+        <div class="bg-slate-900/50 rounded-2xl border border-slate-700 p-2 mb-6 flex gap-2">
+          <button
+            id="tab-login"
+            class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-white font-semibold transition-all"
+            type="button"
+          >
+            Login
+          </button>
+          <button
+            id="tab-register"
+            class="flex-1 py-2.5 rounded-xl text-slate-300 font-semibold hover:bg-slate-700/60 transition-all"
+            type="button"
+          >
+            Register
+          </button>
+        </div>
+
+        <form id="login-form" class="space-y-4">
+          <input
+            id="login-email"
+            type="email"
+            placeholder="Email"
+            class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-emerald-400"
+            required
+          />
+          <input
+            id="login-password"
+            type="password"
+            placeholder="Password"
+            class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-emerald-400"
+            required
+          />
+          <button
+            type="submit"
+            class="w-full py-3 rounded-xl bg-emerald-500 text-white font-semibold border border-emerald-400 shadow-[0_0_16px_rgba(16,185,129,0.35)] hover:bg-emerald-400 transition-all"
+          >
+            Login
+          </button>
+        </form>
+
+        <form id="register-form" class="space-y-4 hidden">
+          <input
+            id="register-username"
+            type="text"
+            placeholder="Username"
+            class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-emerald-400"
+            required
+          />
+          <input
+            id="register-email"
+            type="email"
+            placeholder="Email"
+            class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-emerald-400"
+            required
+          />
+          <input
+            id="register-password"
+            type="password"
+            placeholder="Password"
+            class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-emerald-400"
+            required
+          />
+          <button
+            type="submit"
+            class="w-full py-3 rounded-xl bg-emerald-500 text-white font-semibold border border-emerald-400 shadow-[0_0_16px_rgba(16,185,129,0.35)] hover:bg-emerald-400 transition-all"
+          >
+            Create Account
+          </button>
+        </form>
+
+        <p id="auth-message" class="mt-5 text-sm text-center min-h-5 text-rose-300"></p>
+      </div>
+
+      <div id="seats-state" class="hidden">
+        <div class="flex items-center justify-between gap-4 mb-8">
+          <div>
+            <h1
+              class="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400 tracking-tight"
+            >
+              ChaiCode Cinema - Now Showing
+            </h1>
+            <p class="text-slate-400 mt-1">Jassi ko ghar ki yaad kyu nhi aai?</p>
+          </div>
+          <div class="text-right">
+            <p id="welcome-text" class="text-emerald-300 font-semibold mb-3"></p>
+            <button
+              id="logout-btn"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:border-emerald-400 hover:text-white transition-all"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <div class="flex justify-center mb-10">
+          <div
+            class="bg-slate-900/50 rounded-full px-6 py-3 border border-slate-700 flex gap-8 items-center"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="w-4 h-4 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.6)]"
+              ></div>
+              <span class="text-slate-300 font-medium tracking-wide">Available</span>
+            </div>
+            <div class="w-px h-6 bg-slate-700"></div>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-4 h-4 rounded-full bg-rose-500/20 border border-rose-500/50"
+              ></div>
+              <span class="text-slate-400 font-medium tracking-wide">Booked</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <div
+            class="bg-slate-900/40 p-4 sm:p-8 rounded-2xl border border-slate-700/50 shadow-inner overflow-x-auto"
+          >
+            <table id="tbl" class="border-separate border-spacing-2 sm:border-spacing-4 mx-auto"></table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const authState = document.getElementById("auth-state");
+      const seatsState = document.getElementById("seats-state");
+      const tabLogin = document.getElementById("tab-login");
+      const tabRegister = document.getElementById("tab-register");
+      const loginForm = document.getElementById("login-form");
+      const registerForm = document.getElementById("register-form");
+      const authMessage = document.getElementById("auth-message");
+      const welcomeText = document.getElementById("welcome-text");
+      const logoutBtn = document.getElementById("logout-btn");
+      const tbl = document.getElementById("tbl");
+
+      const TOKEN_KEY = "token";
+      const USERNAME_KEY = "username";
+
+      function getToken() {
+        return localStorage.getItem(TOKEN_KEY);
+      }
+
+      function getUsername() {
+        return localStorage.getItem(USERNAME_KEY) || "User";
+      }
+
+      function clearAuth() {
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(USERNAME_KEY);
+      }
+
+      function setAuthTab(mode) {
+        const loginActive = mode === "login";
+
+        tabLogin.className = loginActive
+          ? "flex-1 py-2.5 rounded-xl bg-emerald-500 text-white font-semibold transition-all"
+          : "flex-1 py-2.5 rounded-xl text-slate-300 font-semibold hover:bg-slate-700/60 transition-all";
+
+        tabRegister.className = !loginActive
+          ? "flex-1 py-2.5 rounded-xl bg-emerald-500 text-white font-semibold transition-all"
+          : "flex-1 py-2.5 rounded-xl text-slate-300 font-semibold hover:bg-slate-700/60 transition-all";
+
+        loginForm.classList.toggle("hidden", !loginActive);
+        registerForm.classList.toggle("hidden", loginActive);
+      }
+
+      function showAuthState() {
+        seatsState.classList.add("hidden");
+        authState.classList.remove("hidden");
+        authMessage.textContent = "";
+      }
+
+      async function showSeatsState() {
+        authState.classList.add("hidden");
+        seatsState.classList.remove("hidden");
+        welcomeText.textContent = `Welcome, ${getUsername()}`;
+        await renderSeats();
+      }
+
+      function seatTooltip(name) {
+        return `
+          <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 px-4 py-2 bg-slate-900 border border-slate-700 text-sm text-slate-300 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 whitespace-nowrap shadow-2xl z-50 pointer-events-none font-normal shadow-[0_10px_25px_rgba(0,0,0,0.5)]">
+            Booked by: <span class="font-bold text-white ml-1">${name || "Unknown"}</span>
+            <div class="absolute top-full left-1/2 -translate-x-1/2 -mt-[1px] border-[6px] border-transparent border-t-slate-700"></div>
+            <div class="absolute top-full left-1/2 -translate-x-1/2 -mt-[2px] border-[5px] border-transparent border-t-slate-900"></div>
+          </div>
+        `;
+      }
+
+      function bookedSeatMarkup(id, name) {
+        return `<span class="relative z-10">${id}</span>${seatTooltip(name)}`;
+      }
+
+      async function renderSeats() {
+        tbl.innerHTML = "";
+
+        const res = await fetch("/seats");
+        const seats = await res.json();
+        const orderedSeats = seats.sort((a, b) => a.id - b.id);
+
+        let tr;
+        for (let i = 0; i < orderedSeats.length; i++) {
+          if (i % 8 === 0) {
+            tr = document.createElement("tr");
+            tbl.appendChild(tr);
+          }
+
+          const seat = orderedSeats[i];
+          const td = document.createElement("td");
+          const baseClasses =
+            "w-16 h-16 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-2xl text-center align-middle text-xl sm:text-2xl font-bold transition-all duration-300 select-none relative group";
+
+          if (seat.isbooked) {
+            td.className = `${baseClasses} bg-rose-500/10 text-rose-500/60 border border-rose-500/20 cursor-not-allowed`;
+            td.innerHTML = bookedSeatMarkup(seat.id, seat.name);
+          } else {
+            td.className = `${baseClasses} bg-emerald-500 text-white border-2 border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.3)] cursor-pointer hover:bg-emerald-400 hover:-translate-y-1.5 hover:shadow-[0_10px_25px_rgba(16,185,129,0.5)] active:scale-95 active:shadow-[0_0_10px_rgba(16,185,129,0.3)]`;
+            td.innerHTML = `<span class="relative z-10">${seat.id}</span>`;
+
+            td.addEventListener("click", async () => {
+              try {
+                const token = getToken();
+                if (!token) {
+                  alert("Session expired, please login again");
+                  clearAuth();
+                  showAuthState();
+                  return;
+                }
+
+                const bookRes = await fetch("/booking/book", {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                  },
+                  body: JSON.stringify({ seatId: seat.id }),
+                });
+
+                const data = await bookRes.json();
+
+                if (bookRes.status === 401) {
+                  alert("Session expired, please login again");
+                  clearAuth();
+                  showAuthState();
+                  return;
+                }
+
+                if (!bookRes.ok) {
+                  alert(data.error || "Could not book seat");
+                  return;
+                }
+
+                td.className = `${baseClasses} bg-rose-500/10 text-rose-500/60 border border-rose-500/20 cursor-not-allowed`;
+                td.innerHTML = bookedSeatMarkup(seat.id, getUsername());
+              } catch (error) {
+                alert("error booking " + error);
+              }
+            });
+          }
+
+          tr.appendChild(td);
+        }
+      }
+
+      tabLogin.addEventListener("click", () => {
+        authMessage.textContent = "";
+        setAuthTab("login");
+      });
+
+      tabRegister.addEventListener("click", () => {
+        authMessage.textContent = "";
+        setAuthTab("register");
+      });
+
+      registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        authMessage.className = "mt-5 text-sm text-center min-h-5 text-rose-300";
+
+        const username = document.getElementById("register-username").value.trim();
+        const email = document.getElementById("register-email").value.trim();
+        const password = document.getElementById("register-password").value;
+
+        try {
+          const res = await fetch("/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, email, password }),
+          });
+
+          const data = await res.json();
+
+          if (!res.ok) {
+            authMessage.textContent = data.error || "Registration failed";
+            return;
+          }
+
+          authMessage.className = "mt-5 text-sm text-center min-h-5 text-emerald-300";
+          authMessage.textContent = "Registration successful. Please login.";
+          registerForm.reset();
+          setAuthTab("login");
+        } catch (error) {
+          authMessage.textContent = "Unable to register right now";
+        }
+      });
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        authMessage.className = "mt-5 text-sm text-center min-h-5 text-rose-300";
+
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+
+        try {
+          const res = await fetch("/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password }),
+          });
+
+          const data = await res.json();
+
+          if (!res.ok) {
+            authMessage.textContent = data.error || "Login failed";
+            return;
+          }
+
+          localStorage.setItem(TOKEN_KEY, data.token);
+          localStorage.setItem(USERNAME_KEY, data.user.username);
+          loginForm.reset();
+          await showSeatsState();
+        } catch (error) {
+          authMessage.textContent = "Unable to login right now";
+        }
+      });
+
+      logoutBtn.addEventListener("click", () => {
+        clearAuth();
+        showAuthState();
+      });
+
+      (async function init() {
+        setAuthTab("login");
+        if (getToken()) {
+          await showSeatsState();
+        } else {
+          showAuthState();
+        }
+      })();
+    </script>
+  </body>
+</html>
